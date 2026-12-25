@@ -195,6 +195,9 @@ func (w *writer) Write(data []byte) (int, error) {
 	if bytes.EqualFold(w.held[at[0]:at[0]+5], []byte("<meta")) {
 		i = at[0]
 	}
+	// These describe the page without the theme: a browser would keep the old theme.
+	w.Header().Del("ETag")
+	w.Header().Del("Last-Modified")
 	if n, err := strconv.Atoi(w.Header().Get("Content-Length")); err == nil {
 		w.Header().Set("Content-Length", strconv.Itoa(n+len(w.style)))
 	}

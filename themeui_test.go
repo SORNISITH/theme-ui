@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -88,6 +89,11 @@ func TestPages(t *testing.T) {
 			}
 		}
 	})
+	r.GET("/saved", func(c *gin.Context) {
+		c.Header("Content-Type", "text/html")
+		c.Header("ETag", `"1"`)
+		http.ServeContent(c.Writer, c.Request, "", time.Unix(1, 0), strings.NewReader(page))
+	})
 	r.NoRoute(func(c *gin.Context) { c.Data(404, "text/html", []byte(page)) })
 	server := httptest.NewServer(r)
 	defer server.Close()
@@ -107,6 +113,17 @@ func TestPages(t *testing.T) {
 		if body := get(path); !strings.Contains(body, `<head hx=1><style id="nz-theme">`) || !strings.Contains(body, "--nz-bg:"+theme.Background+";") || !strings.HasSuffix(body, "</html>") {
 			t.Error(path, body)
 		}
+	}
+	res, err := http.Get(server.URL + "/saved")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = res.Body.Close()
+	if res.Header.Get("ETag")+res.Header.Get("Last-Modified") != "" {
+		t.Error("the browser keeps the old theme: ", res.Header)
+	}
+	if body := get("/saved"); !strings.HasSuffix(body, "</html>") {
+		t.Error(body)
 	}
 	if body := get("/nohead"); !strings.Contains(body, "</style><meta charset") {
 		t.Error(body)
