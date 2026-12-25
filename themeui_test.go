@@ -63,11 +63,11 @@ func TestThemesAreReadable(t *testing.T) {
 
 func TestPages(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	r := gin.New()
+	r, saved := gin.New(), ":where(:root){--nz-gap:3px}"
 	if err := New(Config{Router: r, Theme: Nord, Pages: map[string]Theme{"/shop": Dracula, "/shop/admin": Zenburn}, Pick: func(c *gin.Context) Theme {
 		found, _ := Find(c.Query("theme"))
 		return found
-	}}).Init(); err != nil {
+	}, CSS: func() string { return saved }}).Init(); err != nil {
 		t.Fatal(err)
 	}
 	html := func(body string) gin.HandlerFunc {
@@ -125,6 +125,14 @@ func TestPages(t *testing.T) {
 	if body := get("/saved"); !strings.HasSuffix(body, "</html>") {
 		t.Error(body)
 	}
+	if body := get("/a"); !strings.Contains(body, `<style id="nz-theme">`+saved+Nord.RootCSS()) {
+		t.Error("no saved theme: ", body)
+	}
+	saved = "</style><script>"
+	if body := get("/a"); strings.Contains(body, "<script>") {
+		t.Error("the saved theme left its place: ", body)
+	}
+	saved = ""
 	if body := get("/nohead"); !strings.Contains(body, "</style><meta charset") {
 		t.Error(body)
 	}

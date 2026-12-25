@@ -25,6 +25,7 @@ payui.Config{CSS: themeui.Dracula.CSS()}
 | `Theme` | `themeui.Theme` | the look of `style.md`, light or dark like the device |
 | `Pages` | `map[string]Theme` | none; `{"/shop": themeui.GruvboxLight}` for an address and all below it |
 | `Pick` | `func(c *gin.Context) Theme` | none; theme of this visitor |
+| `CSS` | `func() string` | none; `layout.ThemeCSS` = the theme saved in `layout.config` |
 
 ### Which theme wins
 
@@ -35,6 +36,7 @@ payui.Config{CSS: themeui.Dracula.CSS()}
 | 3 | `Config.Pick` |
 | 4 | `Config.Pages` |
 | 5 | `Config.Theme` |
+| 6 | `Config.CSS` |
 
 ### Built-in themes
 

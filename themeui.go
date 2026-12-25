@@ -51,6 +51,7 @@ type Config struct {
 	Theme  Theme                      // themeui.Nord, for all pages; empty = style.md
 	Pages  map[string]Theme           // {"/shop": themeui.GruvboxLight}, other theme for an address and all below it
 	Pick   func(c *gin.Context) Theme // theme of this visitor; a theme without a Name = Pages, then Theme
+	CSS    func() string              // layout.ThemeCSS, the theme saved in layout.config; Theme, Pages and Pick are stronger
 }
 
 // Module [Public]: puts the theme on the root of every HTML page.
@@ -156,6 +157,11 @@ func (m *Module) theme(c *gin.Context) Theme {
 // handle [Private]: adds the theme to HTML answers.
 func (m *Module) handle(c *gin.Context) {
 	css := m.theme(c).RootCSS()
+	if m.config.CSS != nil {
+		if saved := m.config.CSS(); !strings.Contains(saved, "<") {
+			css = saved + css
+		}
+	}
 	if css == "" || c.Request.Method != http.MethodGet {
 		return
 	}
