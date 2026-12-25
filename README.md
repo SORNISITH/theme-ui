@@ -80,6 +80,7 @@ color: var(--nz-text, #222); background: var(--nz-panel, #fff);
 
 - `themeui.New(config Config) *Module`, `(m *Module) Init() error`
 - `(t Theme) CSS() string`: for the `CSS` field of a module
+- `(t Theme) RootCSS() string`: for a whole page, weaker than the config of a module
 - `themeui.Themes []Theme`, `themeui.Find(name string) (Theme, bool)`
 
 ## Endpoints

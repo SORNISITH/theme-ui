@@ -120,8 +120,8 @@ func (t Theme) CSS() string {
 	return rule(":root", append(colors, shape...))
 }
 
-// rootCSS [Private]: the theme of the root; :where makes it weaker than the config of a module.
-func (t Theme) rootCSS() string {
+// RootCSS [Public]: the theme for a whole page, weaker than the config of a module.
+func (t Theme) RootCSS() string {
 	colors, shape := t.fields()
 	return rule(":where(:root:not([data-theme=light],[data-theme=dark]))", colors) + rule(":where(:root)", shape)
 }
@@ -155,7 +155,7 @@ func (m *Module) theme(c *gin.Context) Theme {
 
 // handle [Private]: adds the theme to HTML answers.
 func (m *Module) handle(c *gin.Context) {
-	css := m.theme(c).rootCSS()
+	css := m.theme(c).RootCSS()
 	if css == "" || c.Request.Method != http.MethodGet {
 		return
 	}

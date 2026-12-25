@@ -123,7 +123,7 @@ func TestOwnThemeWins(t *testing.T) {
 	if css := Nord.CSS(); !strings.HasPrefix(css, ":root{--nz-scheme:dark;") {
 		t.Error(css)
 	}
-	if css := (Theme{Gap: "1rem"}).rootCSS(); css != ":where(:root){--nz-gap:1rem}" {
+	if css := (Theme{Gap: "1rem"}).RootCSS(); css != ":where(:root){--nz-gap:1rem}" {
 		t.Error(css)
 	}
 	for _, wrong := range []Config{{}, {Router: gin.New(), Theme: Theme{Primary: "red}</style>"}}, {Router: gin.New(), Pages: map[string]Theme{"shop": Nord}}, {Router: gin.New(), Pages: map[string]Theme{"/shop": {Font: "a;b"}}}} {
