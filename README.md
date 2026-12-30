@@ -1,5 +1,7 @@
 # theme-ui: One theme for all UI modules for Go
 
+**[Example](https://sornisith.github.io/example/theme-ui)**
+
 One place for colors, font, gap, corners, borders and shadows of all UI modules. Set a theme on the root and every page and card follows it. A module with its own config keeps its own look.
 
 ![theme-ui](screenshot.png)
