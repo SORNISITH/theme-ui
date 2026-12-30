@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>theme-ui example</title>
 <style>
-body{margin:0;padding:1rem;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
-main{max-width:56rem;margin:auto;display:grid;gap:1rem}
-.bar{display:flex;justify-content:flex-end;align-items:center;gap:.6rem}
+body{margin:0;font:16px/1.5 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+main{padding:1rem;max-width:56rem;margin:auto;display:grid;gap:1rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+.bar h1{font-size:1rem;margin:0}
 .card{background:var(--nz-panel,#fff);border:var(--nz-border,1px solid #ccc);border-radius:var(--nz-round,0);padding:1rem;box-shadow:var(--nz-shadow,none)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--nz-gap,12px)}
 h1,h2{margin:0 0 .5rem}
@@ -26,12 +27,11 @@ nav{display:flex;gap:.8rem;background:var(--nz-nav,#1f2d3d);color:var(--nz-on-na
 </style>
 </head>
 <body>
+<header class="bar">
+  <h1>theme-ui</h1>
+  <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><span class="muted">theme: {{if .Theme.Name}}{{.Theme.Name}}{{else}}default{{end}}</span> <label>Theme <select onchange="location='/?theme='+this.value"><option value="">Default</option>{{range .Themes}}<option value="{{.Name}}" {{if eq .Name $.Theme.Name}}selected{{end}}>{{.Name}}</option>{{end}}</select></label></div>
+</header>
 <main>
-<div class="bar">
-  <span class="muted">theme: {{if .Theme.Name}}{{.Theme.Name}}{{else}}default{{end}}</span>
-  <label>Theme <select onchange="location='/?theme='+this.value"><option value="">Default</option>{{range .Themes}}<option value="{{.Name}}" {{if eq .Name $.Theme.Name}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
-</div>
-<h1>theme-ui</h1>
 <p class="muted">One theme for every UI module. Pick a theme above and watch these sample cards change.</p>
 <nav><a href="#" style="color:inherit">Home</a><a href="#" style="color:inherit">Shop</a><a href="#" style="color:inherit">Profile</a></nav>
 <div class="grid">
